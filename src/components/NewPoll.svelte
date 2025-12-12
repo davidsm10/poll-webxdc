@@ -49,7 +49,13 @@
   }
 </script>
 
-<div class="space-y-4">
+<form
+  class="space-y-4"
+  onsubmit={(e) => {
+    e.preventDefault();
+    createPoll();
+  }}
+>
   <h4 class="h4">New Poll</h4>
   <div>
     <label class="label">
@@ -74,6 +80,7 @@
           bind:value={answers[i]}
         />
         <button
+          type="button"
           class="btn-icon preset-outlined-surface-500"
           disabled={!canRemoveAnswer}
           onclick={() => removeAnswer(i)}
@@ -83,7 +90,11 @@
       </div>
     {/each}
     <div>
-      <button class="btn preset-outlined-surface-500" onclick={addAnswer}>
+      <button
+        type="button"
+        class="btn preset-outlined-surface-500"
+        onclick={addAnswer}
+      >
         <PlusIcon />
         Add answer
       </button>
@@ -114,12 +125,12 @@
 
   <div>
     <button
+      type="submit"
       class="btn preset-filled-primary-500"
       disabled={!canCreatePoll}
-      onclick={createPoll}
     >
       Create
       <ArrowRightIcon />
     </button>
   </div>
-</div>
+</form>
