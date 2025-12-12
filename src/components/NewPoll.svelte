@@ -14,10 +14,8 @@
   let allowChangingVotes = $state(false);
   let validQuestion: string = $derived(question.trim());
   let validAnswers: string[] = $derived(answers.filter((val) => val.trim()));
+  let haveEnoughValidAnswers = $derived(validAnswers.length >= 2);
   let canRemoveAnswer: boolean = $derived(answers.length > 2);
-  let canCreatePoll: boolean = $derived(
-    validQuestion !== "" && validAnswers.length > 1
-  );
 
   function addAnswer(): void {
     answers.push("");
@@ -47,6 +45,8 @@
 
     window.webxdc.sendUpdate(update, "");
   }
+
+  const requiredTrimmedPattern = `.*\\S.*`;
 </script>
 
 <form
@@ -65,6 +65,8 @@
         type="text"
         placeholder="Ask a question"
         bind:value={question}
+        required
+        pattern={requiredTrimmedPattern}
       />
     </label>
   </div>
@@ -73,11 +75,16 @@
     <div class="text-xs">Answer</div>
     {#each answers, i}
       <div class="flex space-x-1">
+        <!-- If don't have enough valid answers,
+        make sure to show validation error.
+        Not all answers have to be filled, just 2 is enough. -->
         <input
           class="input"
           type="text"
           placeholder="Option"
           bind:value={answers[i]}
+          required={!haveEnoughValidAnswers ? true : false}
+          pattern={!haveEnoughValidAnswers ? requiredTrimmedPattern : undefined}
         />
         <button
           type="button"
@@ -124,11 +131,7 @@
   </div>
 
   <div>
-    <button
-      type="submit"
-      class="btn preset-filled-primary-500"
-      disabled={!canCreatePoll}
-    >
+    <button type="submit" class="btn preset-filled-primary-500">
       Create
       <ArrowRightIcon />
     </button>
