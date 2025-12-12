@@ -9,8 +9,8 @@
 
 <div>
   <div class="flex justify-between items-baseline-last">
-    <span>{answer}</span>
-    <span class="text-xs">{`${percent.toFixed(0)}% (${votes} votes)`}</span>
+    <div>{answer}</div>
+    <div class="text-xs">{`${percent.toFixed(0)}% (${votes} votes)`}</div>
   </div>
   <div>
     <progress class="progress" max="100" value={percent}></progress>
