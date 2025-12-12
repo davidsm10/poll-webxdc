@@ -65,6 +65,7 @@
             type="radio"
             value={i}
             bind:group={vote}
+            name="vote"
             disabled={!pollState.poll!.allowChangingVotes &&
               myVote &&
               !myVote.includes(i)}
