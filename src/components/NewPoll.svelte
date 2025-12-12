@@ -71,8 +71,8 @@
     </label>
   </div>
 
-  <div class="space-y-1">
-    <div class="text-xs">Answer</div>
+  <section aria-labelledby="answer-section-header" class="space-y-1">
+    <h5 id="answer-section-header" class="text-xs">Answer</h5>
     {#each answers, i}
       <div class="flex space-x-1">
         <!-- If don't have enough valid answers,
@@ -108,10 +108,10 @@
         Add answer
       </button>
     </div>
-  </div>
+  </section>
 
-  <div class="space-y-1.5">
-    <div class="text-xs">Settings</div>
+  <section aria-labelledby="settings-section-header" class="space-y-1.5">
+    <h5 id="settings-section-header" class="text-xs">Settings</h5>
     <div>
       <label class="flex justify-between select-none">
         Allow multiple votes
@@ -130,7 +130,7 @@
         />
       </label>
     </div>
-  </div>
+  </section>
 
   <div>
     <button type="submit" class="btn preset-filled-primary-500">
