@@ -89,6 +89,8 @@
         <button
           type="button"
           class="btn-icon preset-outlined-surface-500"
+          title="Remove answer"
+          aria-label="Remove answer"
           disabled={!canRemoveAnswer}
           onclick={() => removeAnswer(i)}
         >
