@@ -118,6 +118,7 @@
         <Switch
           checked={allowMultipleVotes}
           onCheckedChange={(e) => (allowMultipleVotes = e.checked)}
+          stateFocused="outline-2 outline-offset-2"
         />
       </label>
     </div>
@@ -127,6 +128,7 @@
         <Switch
           checked={allowChangingVotes}
           onCheckedChange={(e) => (allowChangingVotes = e.checked)}
+          stateFocused="outline-2 outline-offset-2"
         />
       </label>
     </div>
