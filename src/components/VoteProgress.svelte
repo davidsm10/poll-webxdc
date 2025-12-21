@@ -9,10 +9,13 @@
 
 <div>
   <div class="flex justify-between items-baseline-last">
-    <span>{answer}</span>
-    <span class="text-xs">{`${percent.toFixed(0)}% (${votes} votes)`}</span>
+    <div>{answer}</div>
+    <div class="text-xs">{`${percent.toFixed(0)}% (${votes} votes)`}</div>
   </div>
   <div>
-    <progress class="progress" max="100" value={percent}></progress>
+    <!-- The same info is already provided above,
+    so this can be `aria-hidden`. -->
+    <progress aria-hidden="true" class="progress" max="100" value={percent}
+    ></progress>
   </div>
 </div>

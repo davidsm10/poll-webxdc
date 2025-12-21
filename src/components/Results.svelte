@@ -24,6 +24,7 @@
 
   <div>
     <button
+      type="button"
       class="btn preset-outlined-surface-500"
       onclick={() => (activeView.active = "yourvote")}>Your vote</button
     >

@@ -14,10 +14,8 @@
   let allowChangingVotes = $state(false);
   let validQuestion: string = $derived(question.trim());
   let validAnswers: string[] = $derived(answers.filter((val) => val.trim()));
+  let haveEnoughValidAnswers = $derived(validAnswers.length >= 2);
   let canRemoveAnswer: boolean = $derived(answers.length > 2);
-  let canCreatePoll: boolean = $derived(
-    validQuestion !== "" && validAnswers.length > 1
-  );
 
   function addAnswer(): void {
     answers.push("");
@@ -47,9 +45,17 @@
 
     window.webxdc.sendUpdate(update, "");
   }
+
+  const requiredTrimmedPattern = `.*\\S.*`;
 </script>
 
-<div class="space-y-4">
+<form
+  class="space-y-4"
+  onsubmit={(e) => {
+    e.preventDefault();
+    createPoll();
+  }}
+>
   <h4 class="h4">New Poll</h4>
   <div>
     <label class="label">
@@ -59,22 +65,32 @@
         type="text"
         placeholder="Ask a question"
         bind:value={question}
+        required
+        pattern={requiredTrimmedPattern}
       />
     </label>
   </div>
 
-  <div class="space-y-1">
-    <div class="text-xs">Answer</div>
+  <section aria-labelledby="answer-section-header" class="space-y-1">
+    <h5 id="answer-section-header" class="text-xs">Answer</h5>
     {#each answers, i}
       <div class="flex space-x-1">
+        <!-- If don't have enough valid answers,
+        make sure to show validation error.
+        Not all answers have to be filled, just 2 is enough. -->
         <input
           class="input"
           type="text"
           placeholder="Option"
           bind:value={answers[i]}
+          required={!haveEnoughValidAnswers ? true : false}
+          pattern={!haveEnoughValidAnswers ? requiredTrimmedPattern : undefined}
         />
         <button
+          type="button"
           class="btn-icon preset-outlined-surface-500"
+          title="Remove answer"
+          aria-label="Remove answer"
           disabled={!canRemoveAnswer}
           onclick={() => removeAnswer(i)}
         >
@@ -83,21 +99,26 @@
       </div>
     {/each}
     <div>
-      <button class="btn preset-outlined-surface-500" onclick={addAnswer}>
+      <button
+        type="button"
+        class="btn preset-outlined-surface-500"
+        onclick={addAnswer}
+      >
         <PlusIcon />
         Add answer
       </button>
     </div>
-  </div>
+  </section>
 
-  <div class="space-y-1.5">
-    <div class="text-xs">Settings</div>
+  <section aria-labelledby="settings-section-header" class="space-y-1.5">
+    <h5 id="settings-section-header" class="text-xs">Settings</h5>
     <div>
       <label class="flex justify-between select-none">
         Allow multiple votes
         <Switch
           checked={allowMultipleVotes}
           onCheckedChange={(e) => (allowMultipleVotes = e.checked)}
+          stateFocused="outline-2 outline-offset-2"
         />
       </label>
     </div>
@@ -107,19 +128,16 @@
         <Switch
           checked={allowChangingVotes}
           onCheckedChange={(e) => (allowChangingVotes = e.checked)}
+          stateFocused="outline-2 outline-offset-2"
         />
       </label>
     </div>
-  </div>
+  </section>
 
   <div>
-    <button
-      class="btn preset-filled-primary-500"
-      disabled={!canCreatePoll}
-      onclick={createPoll}
-    >
+    <button type="submit" class="btn preset-filled-primary-500">
       Create
       <ArrowRightIcon />
     </button>
   </div>
-</div>
+</form>

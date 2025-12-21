@@ -39,7 +39,13 @@
   }
 </script>
 
-<div class="space-y-4">
+<form
+  class="space-y-4"
+  onsubmit={(e) => {
+    e.preventDefault();
+    sendVote();
+  }}
+>
   <div class="space-y-2">
     {#each pollState.poll!.answers as answer, i}
       <label class="flex items-center space-x-2 select-none">
@@ -59,6 +65,7 @@
             type="radio"
             value={i}
             bind:group={vote}
+            name="vote"
             disabled={!pollState.poll!.allowChangingVotes &&
               myVote &&
               !myVote.includes(i)}
@@ -70,17 +77,18 @@
   </div>
   <div class="flex justify-between">
     <button
+      type="button"
       class="btn preset-outlined-surface-500"
       onclick={() => (activeView.active = "results")}
     >
       View Results
     </button>
     <button
+      type="submit"
       class="btn preset-filled-primary-500"
       disabled={!canVote}
-      onclick={sendVote}
     >
       Vote
     </button>
   </div>
-</div>
+</form>
