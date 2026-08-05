@@ -1,7 +1,6 @@
 <script lang="ts">
   import {
     Trash as TrashIcon,
-    Plus as PlusIcon,
     ArrowRight as ArrowRightIcon,
   } from "@lucide/svelte";
   import type { NewPoll } from "../types";
@@ -16,10 +15,7 @@
   let validAnswers: string[] = $derived(answers.filter((val) => val.trim()));
   let haveEnoughValidAnswers = $derived(validAnswers.length >= 2);
   let canRemoveAnswer: boolean = $derived(answers.length > 2);
-
-  function addAnswer(): void {
-    answers.push("");
-  }
+  let lastIsFilled: boolean = $derived(answers[answers.length - 1].length > 0);
 
   function removeAnswer(index: number): void {
     answers.splice(index, 1);
@@ -73,11 +69,14 @@
 
   <section aria-labelledby="answer-section-header" class="space-y-1">
     <h5 id="answer-section-header" class="text-xs">Answer</h5>
-    {#each answers, i}
+    {#each { length: answers.length + (lastIsFilled ? 1 : 0) }, i}
+      {@const isExtraItem = i >= answers.length}
       <div class="flex space-x-1">
         <!-- If don't have enough valid answers,
         make sure to show validation error.
         Not all answers have to be filled, just 2 is enough. -->
+        <!-- `i` could be out of range, `bind:value={answers[i]}`
+        doesn't break because of this. -->
         <input
           class="input"
           type="text"
@@ -91,23 +90,13 @@
           class="btn-icon preset-outlined-surface-500"
           title="Remove answer"
           aria-label="Remove answer"
-          disabled={!canRemoveAnswer}
+          disabled={!canRemoveAnswer || isExtraItem}
           onclick={() => removeAnswer(i)}
         >
           <TrashIcon />
         </button>
       </div>
     {/each}
-    <div>
-      <button
-        type="button"
-        class="btn preset-outlined-surface-500"
-        onclick={addAnswer}
-      >
-        <PlusIcon />
-        Add answer
-      </button>
-    </div>
   </section>
 
   <section aria-labelledby="settings-section-header" class="space-y-1.5">
