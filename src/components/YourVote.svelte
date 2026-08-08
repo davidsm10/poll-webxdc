@@ -57,7 +57,7 @@
   }}
 >
   <div class="space-y-2">
-    {#each pollState.poll!.answers as answer, i}
+    {#each pollState.poll!.answers as answer, i (i)}
       <label class="flex items-center space-x-2 select-none">
         {#if pollState.poll!.allowMultipleVotes}
           <input

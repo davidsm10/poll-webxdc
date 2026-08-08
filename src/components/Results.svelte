@@ -24,7 +24,7 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <div class="space-y-4">
-  {#each pollState.poll!.answers as answer, i}
+  {#each pollState.poll!.answers as answer, i (i)}
     <VoteProgress {answer} votes={pollState.votesCount[i] || 0} {totalVotes} />
   {/each}
 

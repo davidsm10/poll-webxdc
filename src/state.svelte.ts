@@ -1,16 +1,16 @@
 import type { PollState, NewPoll, NewVote } from "./types";
 import type { ReceivedStatusUpdate } from "@webxdc/types";
 
-export let pollState: PollState = $state({
+export const pollState: PollState = $state({
   lastserial: 0,
   votes: {},
   votesCount: {},
 });
-export let activeView: { active: "yourvote" | "results" } = $state({
+export const activeView: { active: "yourvote" | "results" } = $state({
   active: "yourvote",
 });
 
-let rawSavedState = localStorage.getItem("state");
+const rawSavedState = localStorage.getItem("state");
 if (rawSavedState) {
   const savedState: PollState = JSON.parse(rawSavedState);
   pollState.poll = savedState.poll;
