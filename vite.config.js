@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite'
 import talwindcss from "@tailwindcss/vite"
 import { svelte } from '@sveltejs/vite-plugin-svelte'
-// @ts-ignore
 import { eruda, mockWebxdc, buildXDC } from '@webxdc/vite-plugins'
 
 // https://vite.dev/config/

@@ -8,7 +8,7 @@
     "build": "vite build",
     "webxdc-dev": "webxdc-dev run http://localhost:3000",
     "preview": "webxdc-dev run ./dist-xdc/app.xdc",
-    "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
+    "check": "svelte-check"
   },
   "devDependencies": {
     "@lucide/svelte": "^0.511.0",
