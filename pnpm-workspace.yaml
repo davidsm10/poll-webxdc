@@ -1,0 +1,4 @@
+allowBuilds:
+  core-js: false
+  esbuild: false
+  "@tailwindcss/oxide": false
