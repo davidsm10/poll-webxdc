@@ -37,7 +37,17 @@
     window.webxdc.sendUpdate(update, "");
     activeView.active = "results";
   }
+
+  function handleKeydown(
+    e: KeyboardEvent & { currentTarget: EventTarget & Window },
+  ) {
+    if (e.key === "Escape") {
+      window.close();
+    }
+  }
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <form
   class="space-y-4"

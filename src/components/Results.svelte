@@ -11,7 +11,17 @@
   });
 
   let totalPeople = $derived(Object.keys(pollState.votes).length);
+
+  function handleKeydown(
+    e: KeyboardEvent & { currentTarget: EventTarget & Window },
+  ) {
+    if (e.key === "Escape") {
+      window.close();
+    }
+  }
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <div class="space-y-4">
   {#each pollState.poll!.answers as answer, i}
