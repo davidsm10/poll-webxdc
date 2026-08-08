@@ -1,7 +1,5 @@
 {
-  "name": "poll",
   "private": true,
-  "version": "1.4",
   "type": "module",
   "scripts": {
     "dev": "vite serve --port 3000",
