@@ -6,7 +6,8 @@
     "build": "vite build",
     "webxdc-dev": "webxdc-dev run http://localhost:3000",
     "preview": "webxdc-dev run ./dist-xdc/app.xdc",
-    "check": "svelte-check"
+    "check": "svelte-check && prettier --check .",
+    "format": "prettier --write ."
   },
   "devDependencies": {
     "@lucide/svelte": "^0.511.0",
@@ -19,6 +20,9 @@
     "@webxdc/types": "^2.1.2",
     "@webxdc/vite-plugins": "^1.5.1",
     "@webxdc/webxdc-dev": "^0.19.0",
+    "prettier": "^3.8.3",
+    "prettier-plugin-svelte": "^4.1.0",
+    "prettier-plugin-tailwindcss": "^0.8.0",
     "svelte": "^5.28.1",
     "svelte-check": "^4.1.6",
     "tailwindcss": "^4.1.7",

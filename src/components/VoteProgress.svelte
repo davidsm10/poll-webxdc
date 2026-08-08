@@ -8,7 +8,7 @@
 </script>
 
 <div>
-  <div class="flex justify-between items-baseline-last">
+  <div class="flex items-baseline-last justify-between">
     <div>{answer}</div>
     <div class="text-xs">{`${percent.toFixed(0)}% (${votes} votes)`}</div>
   </div>

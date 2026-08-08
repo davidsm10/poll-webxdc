@@ -1,8 +1,14 @@
 import type { PollState, NewPoll, NewVote } from "./types";
 import type { ReceivedStatusUpdate } from "@webxdc/types";
 
-export let pollState: PollState = $state({ lastserial: 0, votes: {}, votesCount: {} });
-export let activeView: { active: "yourvote" | "results" } = $state({ active: "yourvote" });
+export let pollState: PollState = $state({
+  lastserial: 0,
+  votes: {},
+  votesCount: {},
+});
+export let activeView: { active: "yourvote" | "results" } = $state({
+  active: "yourvote",
+});
 
 let rawSavedState = localStorage.getItem("state");
 if (rawSavedState) {
@@ -39,7 +45,7 @@ function onNewPoll(poll: NewPoll) {
     allowMultipleVotes: poll.allowMultipleVotes,
     allowChangingVotes: poll.allowChangingVotes,
     time: poll.time,
-  }
+  };
 }
 
 function onNewVote(vote: NewVote) {
@@ -62,6 +68,5 @@ function onNewVote(vote: NewVote) {
     } else {
       pollState.votesCount[index] += 1;
     }
-  })
+  });
 }
-
