@@ -1,8 +1,5 @@
 <script lang="ts">
-  import {
-    Trash as TrashIcon,
-    ArrowRight as ArrowRightIcon,
-  } from "@lucide/svelte";
+  import { ArrowRight as ArrowRightIcon } from "@lucide/svelte";
   import type { NewPoll } from "../types";
   import type { SendingStatusUpdate } from "@webxdc/types";
   import { Switch } from "@skeletonlabs/skeleton-svelte";
@@ -14,12 +11,7 @@
   let validQuestion: string = $derived(question.trim());
   let validAnswers: string[] = $derived(answers.filter((val) => val.trim()));
   let haveEnoughValidAnswers = $derived(validAnswers.length >= 2);
-  let canRemoveAnswer: boolean = $derived(answers.length > 2);
   let lastIsFilled: boolean = $derived(answers[answers.length - 1].length > 0);
-
-  function removeAnswer(index: number): void {
-    answers.splice(index, 1);
-  }
 
   function createPoll(): void {
     const payload: NewPoll = {
@@ -70,7 +62,6 @@
   <section aria-labelledby="answer-section-header" class="space-y-1">
     <h5 id="answer-section-header" class="text-xs">Answer</h5>
     {#each { length: answers.length + (lastIsFilled ? 1 : 0) }, i}
-      {@const isExtraItem = i >= answers.length}
       <div class="flex space-x-1">
         <!-- If don't have enough valid answers,
         make sure to show validation error.
@@ -85,16 +76,6 @@
           required={!haveEnoughValidAnswers ? true : false}
           pattern={!haveEnoughValidAnswers ? requiredTrimmedPattern : undefined}
         />
-        <button
-          type="button"
-          class="btn-icon preset-outlined-surface-500"
-          title="Remove answer"
-          aria-label="Remove answer"
-          disabled={!canRemoveAnswer || isExtraItem}
-          onclick={() => removeAnswer(i)}
-        >
-          <TrashIcon />
-        </button>
       </div>
     {/each}
   </section>
