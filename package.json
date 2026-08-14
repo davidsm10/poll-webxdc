@@ -6,7 +6,10 @@
     "build": "vite build",
     "webxdc-dev": "webxdc-dev run http://localhost:3000",
     "preview": "webxdc-dev run ./dist-xdc/app.xdc",
-    "check": "svelte-check && prettier --check . && eslint .",
+    "check": "pnpm run \"/^check:.*/\"",
+    "check:svelte": "svelte-check",
+    "check:prettier": "prettier --check .",
+    "check:eslint": "eslint .",
     "format": "prettier --write ."
   },
   "dependencies": {
